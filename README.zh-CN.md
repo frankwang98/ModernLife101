@@ -99,6 +99,10 @@
 - [039 · 为什么 AI 能生成图片、声音和视频？](content/039.md) `约 2 min`
 - [040 · 当 AI 能完成大部分工作，人还需要做什么？](content/040.md) `约 2 min`
 
+## 专题探索
+
+与短读独立的长篇专题：[中国坦克发展史](https://frankwang98.asia/ModernLife101/topics/china-tank-history.html)，包含公开史料时间轴、博物馆照片和延伸阅读。专题不计入40篇短读。
+
 ## 世界现在正在发生什么
 
 这些是观测、预测或模型数据的窗口，并非无遗漏的全球直播。
@@ -131,6 +135,6 @@ python scripts/build.py
 python -m http.server 8080 --directory site
 ```
 
-编辑中文 `content/*.md` 和英文 `content/en/*.md`，同步更新对应的 `index.json`。每篇文章生成独立页面、分享封面与 sitemap。Linux 安装 `fonts-noto-cjk`，或设置 `CJK_FONT` 为中文字体路径。两种语言均有完整独立页面、语言切换、分享封面和 sitemap；阅读记录在同一浏览器内共享。文章源位于 `content/` 和 `content/en/`。站点无需账户或数据库；首页沿用公开访问计数。
+编辑中文 `content/*.md` 和英文 `content/en/*.md`，同步更新对应的 `index.json`。每篇文章生成独立页面、分享封面与 sitemap。Linux 安装 `fonts-noto-cjk`，或设置 `CJK_FONT` 为中文字体路径。两种语言均有完整独立页面、语言切换、分享封面和 sitemap；阅读记录在同一浏览器内共享。文章源位于 `content/` 和 `content/en/`。专题正文位于各语言的 `topics/` 子目录，元数据位于 `content/topics/index.json`。站点无需账户或数据库；首页沿用公开访问计数。
 
 MIT License。
