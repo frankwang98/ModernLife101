@@ -1,0 +1,482 @@
+[
+  {
+    "id": "001",
+    "title": "Why does entering a URL open a website?",
+    "summary": "A URL is an entry point: DNS finds the address, and network protocols deliver the content.",
+    "world": "internet",
+    "minutes": 2,
+    "related": [
+      "002",
+      "003"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "002",
+    "title": "Why is it difficult to reach your home computer from outside?",
+    "summary": "Having Internet access at home does not mean the outside world can initiate a connection to your computer.",
+    "world": "internet",
+    "minutes": 2,
+    "related": [
+      "004",
+      "012"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "003",
+    "title": "How does a message travel halfway around the world?",
+    "summary": "Much of the Internet's intercontinental traffic travels through submarine cables, not satellites.",
+    "world": "internet",
+    "minutes": 2,
+    "related": [
+      "019",
+      "021"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "004",
+    "title": "Why does Wi-Fi have a signal but no Internet access?",
+    "summary": "Wi-Fi means you are connected to a nearby wireless network; that network may not have Internet access.",
+    "world": "communication",
+    "minutes": 2,
+    "related": [
+      "001",
+      "005"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "005",
+    "title": "How do phone calls find you after you move?",
+    "summary": "The mobile network keeps track of your registered location and routes calls or data to your current service area.",
+    "world": "communication",
+    "minutes": 2,
+    "related": [
+      "006",
+      "022"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "006",
+    "title": "Why does an eSIM not need a removable card?",
+    "summary": "An eSIM loads a carrier profile into a secure component embedded in a device instead of a removable card.",
+    "world": "communication",
+    "minutes": 2,
+    "related": [
+      "005",
+      "013"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "007",
+    "title": "Why can you use your bank card abroad?",
+    "summary": "Merchants and your bank can exchange authorisation and clearing information through payment networks.",
+    "world": "money",
+    "minutes": 2,
+    "related": [
+      "008",
+      "009"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "008",
+    "title": "Why doesn't Apple Pay give merchants your real card number?",
+    "summary": "Payment tokenisation allows a transaction to use a substitute identifier rather than expose the original card number directly.",
+    "world": "money",
+    "minutes": 2,
+    "related": [
+      "015",
+      "014"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "009",
+    "title": "Is SWIFT a pipe that carries money overseas?",
+    "summary": "SWIFT primarily provides a network for financial messages; funds settle through participating banks and related systems.",
+    "world": "money",
+    "minutes": 2,
+    "related": [
+      "020",
+      "007"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "010",
+    "title": "Where are the files in your cloud drive?",
+    "summary": "Cloud services run on real data centres, servers, disks and networks.",
+    "world": "cloud",
+    "minutes": 2,
+    "related": [
+      "011",
+      "018"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "011",
+    "title": "Why is syncing not the same as backing up?",
+    "summary": "Sync keeps copies consistent; a backup lets you return to an earlier state.",
+    "world": "cloud",
+    "minutes": 3,
+    "related": [
+      "017",
+      "012"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "012",
+    "title": "If a website goes down, is its database gone too?",
+    "summary": "A stopped computing service and lost data are different events, but deployment choices can tie them together.",
+    "world": "cloud",
+    "minutes": 2,
+    "related": [
+      "010",
+      "011"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "013",
+    "title": "If you lose your phone, can you still sign in to your accounts?",
+    "summary": "Account recovery needs a fallback route that does not depend on the missing phone.",
+    "world": "identity",
+    "minutes": 3,
+    "related": [
+      "014",
+      "015"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "014",
+    "title": "Why isn't an SMS verification code a universal key?",
+    "summary": "A verification code proves that one authentication route is temporarily available, not that the transaction or website is trustworthy.",
+    "world": "identity",
+    "minutes": 2,
+    "related": [
+      "015",
+      "029"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "015",
+    "title": "Why do passkeys remove the need to remember passwords?",
+    "summary": "A passkey proves access using public-key cryptography, without requiring the server to keep a reusable shared password.",
+    "world": "identity",
+    "minutes": 2,
+    "related": [
+      "013",
+      "008"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "016",
+    "title": "How does a photo know where it was taken?",
+    "summary": "A photo may contain metadata such as its time, device details and geographical location.",
+    "world": "digital-life",
+    "minutes": 2,
+    "related": [
+      "017",
+      "018"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "017",
+    "title": "Will you still be able to open today's videos in ten years?",
+    "summary": "The file must survive, its format must remain readable, and you must be able to find it.",
+    "world": "digital-life",
+    "minutes": 2,
+    "related": [
+      "011",
+      "018"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "018",
+    "title": "What would you lose if a platform disappeared tomorrow?",
+    "summary": "The cost of leaving a platform depends on whether you can take your content, contacts and access rights with you.",
+    "world": "digital-life",
+    "minutes": 2,
+    "related": [
+      "010",
+      "030"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "019",
+    "title": "Why do so many planes rarely collide?",
+    "summary": "Rules, separation, air traffic control and onboard systems work together to keep aircraft apart.",
+    "world": "transportation",
+    "minutes": 2,
+    "related": [
+      "022",
+      "023"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "020",
+    "title": "What journey did Chinese products in a European supermarket take?",
+    "summary": "International goods move through production, transport, customs and distribution.",
+    "world": "transportation",
+    "minutes": 2,
+    "related": [
+      "021",
+      "003"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "021",
+    "title": "Why do ships sometimes disappear from global vessel maps?",
+    "summary": "Vessel maps combine observation data; they are not complete, delay-free mirrors of the world.",
+    "world": "transportation",
+    "minutes": 2,
+    "related": [
+      "020",
+      "024"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "022",
+    "title": "Why can GPS locate you without Internet access?",
+    "summary": "Receiving satellite signals and calculating your location does not itself require Internet access.",
+    "world": "space",
+    "minutes": 3,
+    "related": [
+      "023",
+      "001"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "023",
+    "title": "Why is the International Space Station always falling but never crashes?",
+    "summary": "Orbital motion is continuous free fall, while sideways motion means the spacecraft keeps missing the ground.",
+    "world": "space",
+    "minutes": 2,
+    "related": [
+      "024",
+      "025"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "024",
+    "title": "Why can't you usually see the satellites above you?",
+    "summary": "Visibility depends on lighting, brightness, angle and your observing conditions.",
+    "world": "space",
+    "minutes": 2,
+    "related": [
+      "023",
+      "027"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "025",
+    "title": "Why is electricity instantly available but hard to store in bulk?",
+    "summary": "An electric power system constantly coordinates generation, demand and storage; it is not just a tap you turn on.",
+    "world": "infrastructure",
+    "minutes": 2,
+    "related": [
+      "026",
+      "012"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "026",
+    "title": "Why do data centres need UPS systems?",
+    "summary": "An uninterruptible power supply bridges interruptions and changeovers; it is not an unlimited independent power plant.",
+    "world": "infrastructure",
+    "minutes": 2,
+    "related": [
+      "025",
+      "011"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "027",
+    "title": "Does the number on an earthquake map tell you how much shaking to expect?",
+    "summary": "Magnitude measures an earthquake's size; shaking at a particular location depends on distance, depth and geology.",
+    "world": "infrastructure",
+    "minutes": 2,
+    "related": [
+      "024",
+      "019"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "028",
+    "title": "Why can AI be confidently wrong?",
+    "summary": "Generating fluent text and checking facts are two different abilities.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "029",
+      "030"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "029",
+    "title": "What is the difference between an AI agent and a chatbot?",
+    "summary": "An agent will often also call tools, maintain state and advance a task.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "028",
+      "014"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "030",
+    "title": "When you give information to AI, who are you actually giving it to?",
+    "summary": "Distinguish local processing, server-side processing and third parties called by tools.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "018",
+      "013"
+    ],
+    "verified": "2026-09-30"
+  },
+  {
+    "id": "031",
+    "title": "How does ChatGPT actually answer your questions?",
+    "summary": "A language model generates content step by step based on input and learned patterns, rather than retrieving a ready-made answer from a database.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "028",
+      "035"
+    ],
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "032",
+    "title": "What's the difference between ChatGPT, Claude and Gemini?",
+    "summary": "These are different vendors' AI products and model ecosystems; choose according to your actual task.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "031",
+      "033"
+    ],
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "033",
+    "title": "Why does AI sometimes take a long time to think?",
+    "summary": "Complex tasks may require more reasoning computation, tool calls or waits for external services.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "028",
+      "031"
+    ],
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "034",
+    "title": "Why does AI remember you, and why does it forget?",
+    "summary": "Current conversation context, cross-conversation memory and model training are different mechanisms.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "030",
+      "035"
+    ],
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "035",
+    "title": "How does AI know so much when it is offline?",
+    "summary": "Knowledge gained in model training and information retrieved live while answering are two different sources.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "028",
+      "031"
+    ],
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "036",
+    "title": "Why can some AI models run on your own computer?",
+    "summary": "Model weights and inference software can be deployed locally if hardware and licensing conditions allow.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "030",
+      "031"
+    ],
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "037",
+    "title": "How can AI operate a computer and web browser?",
+    "summary": "AI can use external tools to read interfaces, select actions and continue a task based on the results.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "029",
+      "038"
+    ],
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "038",
+    "title": "How does AI connect to your email, documents and other apps?",
+    "summary": "Application interfaces and tool protocols allow AI to read data or perform operations within authorised scope.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "029",
+      "030"
+    ],
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "039",
+    "title": "How can AI generate images, audio and video?",
+    "summary": "Generative models learn patterns in different media and produce new content based on conditions.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "028",
+      "031"
+    ],
+    "verified": "2026-12-11"
+  },
+  {
+    "id": "040",
+    "title": "When AI can do most of the work, what do people still need to do?",
+    "summary": "Automation can lower execution costs, but goal selection, acceptance and accountability still require clear human involvement.",
+    "world": "ai",
+    "minutes": 2,
+    "related": [
+      "028",
+      "029"
+    ],
+    "verified": "2026-12-11"
+  }
+]
