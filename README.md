@@ -18,6 +18,10 @@ Understand one question in two or three minutes, try one small thing, and follow
 - [011 · Why is syncing not the same as backing up?](https://frankwang98.asia/ModernLife101/en/articles/011.html)
 - [022 · Why can GPS locate you without Internet access?](https://frankwang98.asia/ModernLife101/en/articles/022.html)
 
+### Deep dives
+
+Explore one subject in depth through a timeline, illustrated history and traceable sources: [A Brief History of China's Tanks](https://frankwang98.asia/ModernLife101/en/topics/china-tank-history.html). Deep dives are separate from the short-read count.
+
 ### Explore
 
 Internet · Communication · Money · Cloud · Identity · Digital Life · Transportation · Space · Infrastructure · AI
@@ -38,6 +42,6 @@ python scripts/build.py
 python -m http.server 8080 --directory site
 ```
 
-Install `fonts-noto-cjk` on Linux or set `CJK_FONT`. Keep Chinese `content/NNN.md` and English `content/en/NNN.md` in sync, with paired index entries. The build produces both language editions, share covers and sitemap.
+Install `fonts-noto-cjk` on Linux or set `CJK_FONT`. Keep Chinese `content/NNN.md` and English `content/en/NNN.md` in sync, with paired index entries. Keep deep dives in `content/topics/` and `content/en/topics/` with metadata in `content/topics/index.json`. The build produces both language editions, share covers and sitemap.
 
 MIT License.
