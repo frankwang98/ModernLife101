@@ -1,0 +1,62 @@
+[
+  {
+    "id": "internet",
+    "icon": "🌐",
+    "name": "Internet",
+    "description": "How the world is connected"
+  },
+  {
+    "id": "communication",
+    "icon": "📱",
+    "name": "Communication",
+    "description": "How phones connect the world"
+  },
+  {
+    "id": "money",
+    "icon": "💳",
+    "name": "Money",
+    "description": "How money moves"
+  },
+  {
+    "id": "cloud",
+    "icon": "☁️",
+    "name": "Cloud",
+    "description": "Where data really lives"
+  },
+  {
+    "id": "identity",
+    "icon": "🔐",
+    "name": "Identity",
+    "description": "How you prove you are you"
+  },
+  {
+    "id": "digital-life",
+    "icon": "📷",
+    "name": "Digital Life",
+    "description": "Preserving your digital life"
+  },
+  {
+    "id": "transportation",
+    "icon": "✈️",
+    "name": "Transportation",
+    "description": "How people and goods cross the world"
+  },
+  {
+    "id": "space",
+    "icon": "🛰️",
+    "name": "Space",
+    "description": "What is happening above us"
+  },
+  {
+    "id": "infrastructure",
+    "icon": "⚡",
+    "name": "Infrastructure",
+    "description": "Why modern cities keep working"
+  },
+  {
+    "id": "ai",
+    "icon": "🤖",
+    "name": "AI",
+    "description": "Finding your way in the AI age"
+  }
+]
