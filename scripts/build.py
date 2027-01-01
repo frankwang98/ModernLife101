@@ -183,7 +183,7 @@ def render_topic(topic,lang,directory,topics):
     timeline=f'<section class="editorial-timeline"><div class="editorial-label">{"CHRONOLOGY" if is_en else "CHRONOLOGY · 历史长卷"}</div><h2>{heading}</h2><p>{tip}</p><ol>{timeline}</ol></section>' if timeline else ''
     c=topic.get('cover');hero_photo=''
     if c:
-        hero_photo=f'<figure class="editorial-cover"><img src="{h(c["src"],quote=True)}" alt="{h(c["en" if is_en else "zh"],quote=True)}" width="{int(c.get('width',960))}" height="{int(c.get('height',640))}" fetchpriority="high" referrerpolicy="no-referrer"><figcaption>{h(c["en" if is_en else "zh"])} · <a href="{h(c["source"],quote=True)}">{h(c["author"])}</a> · <a href="{h(c["license_url"],quote=True)}">{h(c["license"])}</a></figcaption></figure>'
+        hero_photo=f'<figure class="editorial-cover"><img src="{h(c["src"],quote=True)}" alt="{h(c["en" if is_en else "zh"],quote=True)}" width="{int(c.get("width",960))}" height="{int(c.get("height",640))}" fetchpriority="high" referrerpolicy="no-referrer"><figcaption>{h(c["en" if is_en else "zh"])} · <a href="{h(c["source"],quote=True)}">{h(c["author"])}</a> · <a href="{h(c["license_url"],quote=True)}">{h(c["license"])}</a></figcaption></figure>'
     gallery=[]
     for i,m in enumerate(re.finditer(r'<figure\b[^>]*class="topic-photo"[^>]*>\s*<img\b[^>]*src="([^"]+)"[^>]*alt="([^"]+)"',raw),1):
         gallery.append(f'<a href="#photo-{i}" class="gallery-tile"><img src="{h(m[1],quote=True)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>{h(m[2])}</span></a>')
