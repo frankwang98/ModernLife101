@@ -149,7 +149,7 @@ def read_topics():
         assert {p.stem for p in (CONTENT/folder/'topics').glob('*.md')}=={t['id'] for t in topics},'topic/index mismatch'
     return topics
 
-def render_topic(topic,lang,directory):
+def render_topic(topic,lang,directory,topics):
     """Render a standalone editorial issue without changing the short-read template."""
     L=LOCALES[lang];is_en=lang=='en';tid=topic['id']
     loc=topic['en' if is_en else 'zh']
@@ -178,12 +178,12 @@ def render_topic(topic,lang,directory):
     back='← All deep dives' if is_en else '← 全部专题'
     toc_title='In this issue' if is_en else '本期目录'
     heading='Explore the timeline' if is_en else '沿着时间探索'
-    tip='Select an era to jump to its chapter.' if is_en else '点击任一时代，进入对应章节。'
-    timeline=''.join(f'<li><a href="#chapter-{i}"><time>{h(m["year"] if is_en or m["year"]!="1980s" else "1980年代")}</time><span>{h(m["en" if is_en else "zh"])}</span><b aria-hidden="true">↘</b></a></li>' for i,m in enumerate(topic.get('milestones',[]),1))
+    tip='Select a milestone to jump to its chapter.' if is_en else '点击任一节点，进入对应章节。'
+    timeline=''.join(f'<li><a href="#chapter-{i}"><time>{h(m.get("year_en" if is_en else "year_zh",m["year"] if is_en or m["year"]!="1980s" else "1980年代"))}</time><span>{h(m["en" if is_en else "zh"])}</span><b aria-hidden="true">↘</b></a></li>' for i,m in enumerate(topic.get('milestones',[]),1))
     timeline=f'<section class="editorial-timeline"><div class="editorial-label">{"CHRONOLOGY" if is_en else "CHRONOLOGY · 历史长卷"}</div><h2>{heading}</h2><p>{tip}</p><ol>{timeline}</ol></section>' if timeline else ''
     c=topic.get('cover');hero_photo=''
     if c:
-        hero_photo=f'<figure class="editorial-cover"><img src="{h(c["src"],quote=True)}" alt="{h(c["en" if is_en else "zh"],quote=True)}" width="960" height="640" fetchpriority="high" referrerpolicy="no-referrer"><figcaption>{h(c["en" if is_en else "zh"])} · <a href="{h(c["source"],quote=True)}">{h(c["author"])}</a> · <a href="{h(c["license_url"],quote=True)}">{h(c["license"])}</a></figcaption></figure>'
+        hero_photo=f'<figure class="editorial-cover"><img src="{h(c["src"],quote=True)}" alt="{h(c["en" if is_en else "zh"],quote=True)}" width="{int(c.get('width',960))}" height="{int(c.get('height',640))}" fetchpriority="high" referrerpolicy="no-referrer"><figcaption>{h(c["en" if is_en else "zh"])} · <a href="{h(c["source"],quote=True)}">{h(c["author"])}</a> · <a href="{h(c["license_url"],quote=True)}">{h(c["license"])}</a></figcaption></figure>'
     gallery=[]
     for i,m in enumerate(re.finditer(r'<figure\b[^>]*class="topic-photo"[^>]*>\s*<img\b[^>]*src="([^"]+)"[^>]*alt="([^"]+)"',raw),1):
         gallery.append(f'<a href="#photo-{i}" class="gallery-tile"><img src="{h(m[1],quote=True)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>{h(m[2])}</span></a>')
@@ -197,8 +197,17 @@ def render_topic(topic,lang,directory):
         return f'<figure class="topic-photo" id="photo-{photo_i}">'
     body=re.sub(r'<figure class="topic-photo"(?: id="[^"]+")?>',photo_id,body)
     source=f'{GITHUB}/blob/main/content/'+(folder+'/' if folder else '')+f'topics/{tid}.md'
+    related=[]
+    series=topic.get('series')
+    if series:
+        for other in topics:
+            if other.get('series')!=series or other['id']==tid:
+                continue
+            o=other['en' if is_en else 'zh']
+            related.append(f'<a href="{other["id"]}.html"><small>{h(o["category"])}</small><strong>{h(o["title"])}</strong><span aria-hidden="true">↗</span></a>')
+    same_series=f'<section class="topic-related"><div class="editorial-label">{"CONTINUE EXPLORING" if is_en else "CONTINUE EXPLORING · 继续探索"}</div><h2>{"More in this series" if is_en else "同系列专题"}</h2><div>{"".join(related)}</div></section>' if related else ''
     schema=json.dumps({'@context':'https://schema.org','@type':'Article','headline':loc['title'],'description':loc['summary'],'image':image,'dateModified':topic['verified'],'author':{'@type':'Organization','name':'ModernLife101'},'mainEntityOfPage':canonical(lang,path),'inLanguage':lang},ensure_ascii=False).replace('<','\\u003c')
-    page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(loc['title'])} · ModernLife101</title>{meta(loc['title'],loc['summary'],lang,path,image)}<link rel="icon" href="{asset}logo.svg" type="image/svg+xml"><link rel="stylesheet" href="{asset}style.css?v=4"><link rel="stylesheet" href="{asset}topic.css?v=1"><script type="application/ld+json">{schema}</script><script src="{asset}article.js?v=3" defer></script><script src="{asset}topic.js?v=1" defer></script></head><body class="topic-reader"><a class="skip" href="#article-content">{L['skip']}</a><header class="editorial-header"><a class="brand" href="../"><img src="{asset}logo.svg" width="36" height="36" alt="">ModernLife<span>101</span></a><nav aria-label="{L['nav']}"><a href="../#learn">{L['learn']}</a><a href="../#topics">{label}</a><a class="lang-switch" href="{switch}" lang="{L['other']}" hreflang="{L['other']}">{L['label']}</a><button type="button" class="editorial-theme" id="topic-theme" hidden>{"Theme" if is_en else "主题"}</button></nav></header><div class="reading-meter" role="progressbar" aria-label="{"Reading progress" if is_en else "阅读进度"}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><main class="editorial" id="reader" data-id="topic-{tid}"><a class="back" href="../#topics">{back}</a><div class="editorial-hero"><div class="editorial-title"><p class="editorial-label">MODERNLIFE101 / {h(label)}</p><p class="editorial-category">{h(loc['category'])}</p><h1>{h(loc['title'])}</h1><p class="editorial-deck">{h(loc['summary'])}</p><div class="edition-meta"><span>{minutes}</span><span>{"Updated" if is_en else "更新"} {h(topic['verified'])}</span><span>{len(chapters)} {"sections" if is_en else "个章节"}</span></div><a href="#article-content" class="editorial-start">{"Start reading" if is_en else "开始阅读"} ↓</a></div>{hero_photo}</div><div class="editorial-grid"><aside class="editorial-sidebar"><details open id="topic-toc"><summary>{toc_title}</summary><nav aria-label="{toc_title}">{"".join(links)}</nav><div class="sidebar-foot"><span id="topic-percent">0%</span><a href="#reader">↑ {"Top" if is_en else "回到顶部"}</a></div></details></aside><article id="article-content" class="editorial-story"><div class="editorial-intro">{intro}</div>{timeline}{gallery_html}{body}<div class="reader-end"><button id="mark" hidden>{L['mark']}</button><button id="share" hidden>{L['share']}</button><a href="{source}" target="_blank" rel="noopener">{L['source']}</a><a href="../#topics">{back}</a></div><p id="share-status" role="status"></p><p class="fine">{L['note']}</p></article></div></main><footer><a class="brand" href="../">ModernLife101</a><p>{L['footer']}</p><a href="{GITHUB}/blob/main/{L['contrib_file']}">{L['contribute']}</a></footer></body></html>'''
+    page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(loc['title'])} · ModernLife101</title>{meta(loc['title'],loc['summary'],lang,path,image)}<link rel="icon" href="{asset}logo.svg" type="image/svg+xml"><link rel="stylesheet" href="{asset}style.css?v=6"><link rel="stylesheet" href="{asset}topic.css?v=2"><script type="application/ld+json">{schema}</script><script src="{asset}article.js?v=3" defer></script><script src="{asset}topic.js?v=1" defer></script></head><body class="topic-reader"><a class="skip" href="#article-content">{L['skip']}</a><header class="editorial-header"><a class="brand" href="../"><img src="{asset}logo.svg" width="36" height="36" alt="">ModernLife<span>101</span></a><nav aria-label="{L['nav']}"><a href="../#learn">{L['learn']}</a><a href="../#topics">{label}</a><a class="lang-switch" href="{switch}" lang="{L['other']}" hreflang="{L['other']}">{L['label']}</a><button type="button" class="editorial-theme" id="topic-theme" hidden>{"Theme" if is_en else "主题"}</button></nav></header><div class="reading-meter" role="progressbar" aria-label="{"Reading progress" if is_en else "阅读进度"}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><main class="editorial" id="reader" data-id="topic-{tid}"><a class="back" href="../#topics">{back}</a><div class="editorial-hero"><div class="editorial-title"><p class="editorial-label">MODERNLIFE101 / {h(label)}</p><p class="editorial-category">{h(loc['category'])}</p><h1>{h(loc['title'])}</h1><p class="editorial-deck">{h(loc['summary'])}</p><div class="edition-meta"><span>{minutes}</span><span>{"Updated" if is_en else "更新"} {h(topic['verified'])}</span><span>{len(chapters)} {"sections" if is_en else "个章节"}</span></div><a href="#article-content" class="editorial-start">{"Start reading" if is_en else "开始阅读"} ↓</a></div>{hero_photo}</div><div class="editorial-grid"><aside class="editorial-sidebar"><details open id="topic-toc"><summary>{toc_title}</summary><nav aria-label="{toc_title}">{"".join(links)}</nav><div class="sidebar-foot"><span id="topic-percent">0%</span><a href="#reader">↑ {"Top" if is_en else "回到顶部"}</a></div></details></aside><article id="article-content" class="editorial-story"><div class="editorial-intro">{intro}</div>{timeline}{gallery_html}{body}{same_series}<div class="reader-end"><button id="mark" hidden>{L['mark']}</button><button id="share" hidden>{L['share']}</button><a href="{source}" target="_blank" rel="noopener">{L['source']}</a><a href="../#topics">{back}</a></div><p id="share-status" role="status"></p><p class="fine">{L['note']}</p></article></div></main><footer><a class="brand" href="../">ModernLife101</a><p>{L['footer']}</p><a href="{GITHUB}/blob/main/{L['contrib_file']}">{L['contribute']}</a></footer></body></html>'''
     (directory/path).write_text(page,encoding='utf-8')
     return path
 
@@ -258,7 +267,7 @@ def build():
             assert all(x in ids for x in item['related']), 'unknown related article'
             render_article(item,by_world[item['world']],lang,directory,content_dir)
         (directory/'topics').mkdir(parents=True,exist_ok=True)
-        topic_entries=[(lang,render_topic(t,lang,directory),t['verified']) for t in topics]
+        topic_entries=[(lang,render_topic(t,lang,directory,topics),t['verified']) for t in topics]
         render_home(items,worlds,explore,topics,lang,directory)
         entries.extend(topic_entries)
         entries.append((lang,'',max(x['verified'] for x in items+topics)))

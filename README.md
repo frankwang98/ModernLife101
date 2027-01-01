@@ -20,7 +20,13 @@ Understand one question in two or three minutes, try one small thing, and follow
 
 ### Deep dives
 
-Explore one subject in depth through a magazine-style reading experience, illustrated chapters, a navigable timeline and traceable sources: [A History of China's Tanks](https://frankwang98.asia/ModernLife101/en/topics/china-tank-history.html). Deep dives are separate from the short-read count.
+Explore one subject in depth through illustrated chapters, navigable timelines and traceable sources. The first three-issue historical series covers China first, followed by representative historical exhibits from around the world:
+
+- [Army equipment: Tanks](https://frankwang98.asia/ModernLife101/en/topics/china-tank-history.html)
+- [Navy equipment: Aircraft carriers and destroyers](https://frankwang98.asia/ModernLife101/en/topics/china-navy-history.html)
+- [Air Force equipment: Fighter aircraft](https://frankwang98.asia/ModernLife101/en/topics/fighter-aircraft-history.html)
+
+Deep dives are separate from the short-read count.
 
 ### Explore
 

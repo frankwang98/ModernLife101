@@ -78,3 +78,14 @@ section.library,#explore{padding:32px 0}
 .topic-thumbnail{grid-column:2;grid-row:1/4;display:block;width:100%;height:96px;object-fit:cover;border-radius:5px;background:#ffffff12}
 .topic-illustrated .topic-cta{grid-column:3}
 @media(max-width:760px){.topic-card.topic-illustrated{grid-template-columns:minmax(0,1fr) 90px;gap:5px 13px}.topic-thumbnail{height:70px;grid-row:1/4}.topic-illustrated .topic-cta{grid-row:4;grid-column:1;justify-self:start;padding:4px 9px;margin-top:5px;font-size:12px}}
+
+/* When an issue collection grows, keep every entry legible without stretching. */
+@media(min-width:761px){
+ .topic-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+ .topic-cards:has(> .topic-card:nth-child(2)) .topic-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:15px;min-width:0}
+ .topic-cards:has(> .topic-card:nth-child(2)) .topic-thumbnail{order:-1;width:100%;height:clamp(100px,11vw,150px);object-fit:cover;border-radius:4px;margin-bottom:5px}
+ .topic-cards:has(> .topic-card:nth-child(2)) .topic-card h3{font-size:clamp(19px,2.1vw,25px);line-height:1.35;margin:1px 0}
+ .topic-cards:has(> .topic-card:nth-child(2)) .topic-card p{font-size:13px;margin-bottom:5px}
+ .topic-cards:has(> .topic-card:nth-child(2)) .topic-cta{margin-top:auto;padding:5px 10px;font-size:12px}
+}
+@media(max-width:760px){.topic-cards{grid-template-columns:1fr}.topic-card.topic-illustrated{min-height:118px}.topic-card.topic-illustrated h3{font-size:20px}}

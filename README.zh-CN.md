@@ -101,7 +101,13 @@
 
 ## 专题探索
 
-与短读独立的长篇专题：[中国坦克发展史](https://frankwang98.asia/ModernLife101/topics/china-tank-history.html)，采用数字杂志式阅读模板，包含可跳转时间轴、影像档案、章节目录、史料与延伸阅读。专题不计入40篇短读。
+与短读独立的长篇专题，采用数字杂志式阅读模板，包含时间轴、影像档案、章节目录和史料。首个系列以中国为主线，并介绍世界代表性的历史装备：
+
+- [陆军装备史：坦克](https://frankwang98.asia/ModernLife101/topics/china-tank-history.html)
+- [海军装备史：航母与驱逐舰](https://frankwang98.asia/ModernLife101/topics/china-navy-history.html)
+- [空军装备史：战斗机](https://frankwang98.asia/ModernLife101/topics/fighter-aircraft-history.html)
+
+专题不计入40篇短读。
 
 ## 世界现在正在发生什么
 

@@ -1,6 +1,6 @@
-# 中国坦克发展史
+# 陆军装备史：坦克
 
-> 从早期引进与缴获，到国产59式、独立研制和现代化装备的公开节点，理解背后的工业和时代变迁。
+> 以中国坦克工业的发展为主线，从早期引进到国产制造与公开历史节点，简要了解世界代表性坦克的工业历史。
 
 坦克发展史并不只是一张型号清单。它也是工业基础、国际关系、教育与组织能力的历史。本文以1945年以后人民军队及中国大陆坦克工业为主线，梳理代表性、可追溯的公开历史节点，不是完整谱系。
 
@@ -92,6 +92,18 @@
 
 <details class="topic-archive"><summary>历史档案 · 2018、2025年公开报道</summary><div>对照记者会、阅兵报道和后续新闻，不混淆不同类型的公开证据。 <a href="#ref-11">[11]</a> <a href="#ref-12">[12]</a> <a href="#ref-13">[13]</a></div></details>
 
+## 07 · 放眼世界：六个国家的代表性历史装备
+
+**英国与法国：坦克的诞生。** 英国的 Mark I 在1916年进入历史，是第一次世界大战早期机械化的代表性文物；法国的雷诺 FT 则是1918年前后的重要展品。法国索米尔装甲博物馆把 FT 放在1914—1918年的展厅，与其他早期法国车辆并陈，帮助读者看到汽车制造业、工业动员和第一次世界大战的联系。[17](#ref-17) [18](#ref-18)
+
+<figure class="topic-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Renault_FT_17_in_the_Mus%C3%A9e_des_Blind%C3%A9s.jpg/960px-Renault_FT_17_in_the_Mus%C3%A9e_des_Blind%C3%A9s.jpg" alt="法国索米尔装甲博物馆馆藏雷诺 FT" width="960" height="864" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>法国索米尔装甲博物馆馆藏雷诺 FT，2018年摄 · <a href="https://commons.wikimedia.org/wiki/File:Renault_FT_17_in_the_Mus%C3%A9e_des_Blind%C3%A9s.jpg">Shonagon / Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption></figure>
+
+**美国与苏联：汽车工业与战时生产。** M4“谢尔曼”在1942年开始生产，成为第二次世界大战期间具有代表性的美国工业产品。美国国家二战博物馆藏有一辆1943年福特制造的 M4 系列车辆；这一实物把汽车制造企业、战时经济与战后博物馆保存连接起来。苏联的 T-34 自1940年起出现在历史记录中，英国坦克博物馆保存的早期展品是认识苏联战时工业历史的窗口。[19](#ref-19) [22](#ref-22)
+
+**德国与日本：战后工业重建。** 西德在战后先从盟国获得装备，1965年交付首辆量产“豹”式坦克（Leopard 1）；日本则在1961年首次交付战后的61式坦克。两段历史均处在战后国际关系和国内工业恢复的背景中。[20](#ref-20) [21](#ref-21)
+
+这些展品各自对应不同国家的工业发展与公共记忆。把它们放在历史背景中观察，比简单列出一份型号排行榜更有意义。
+
 ## 从这段历史学到什么？
 
 工业能力并非某一个产品的属性，而是人员、机构、供应体系、标准与长期经验共同积累起来的。与其背诵几十个型号，不如理解从引进、国产、自主研制到持续演进的历史过程。阅读新闻时先区分研制、正式定型、列装和公开展示：这些时间可能不同，公开资料也有边界。汽车、航空和计算机工业史亦可用同样的方法阅读。
@@ -117,5 +129,11 @@
 14. <a id="ref-14"></a>[国家发改委：第一个五年计划原文（PDF）](https://www.ndrc.gov.cn/fggz/fzzlgh/gjfzgh/202112/P020211214370085847910.pdf)
 15. <a id="ref-15"></a>[国家发改委：新中国成立70年来我国五次经济建设高潮](https://www.ndrc.gov.cn/xwdt/gdzt/cl70zn/201909/t20190930_1197743_ext.html)
 16. <a id="ref-16"></a>[国家发改委：五年规划渐次推进接力迈向复兴之路](https://www.ndrc.gov.cn/wsdwhfz/202409/t20240927_1393396.html)
+17. <a id="ref-17"></a>[英国坦克博物馆：Mark I馆藏](https://tankmuseum.org/tank-nuts/tank-collection/mark-i)
+18. <a id="ref-18"></a>[法国索米尔装甲博物馆：1914—1918展厅](https://museedesblindes.fr/1914-1918-la-naissance-du-char/)
+19. <a id="ref-19"></a>[美国国家二战博物馆：M4谢尔曼馆藏](https://www.nationalww2museum.org/visit/museum-campus/us-freedom-pavilion/vehicles-war/m4-sherman-tank)
+20. <a id="ref-20"></a>[德国联邦国防军军事史中心：首辆豹式坦克交付](https://zms.bundeswehr.de/de/mediathek/erster-leopard-panzer-der-bundeswehr-5793092)
+21. <a id="ref-21"></a>[日本防卫省：防卫历史年表](https://www.clearing.mod.go.jp/hakusho_data/2011/2011/html/ns500000.html)
+22. <a id="ref-22"></a>[英国坦克博物馆：苏联T-34/76馆藏](https://tankmuseum.org/tank-nuts/tank-collection/t-34-76?tpage=1)
 
 依据公开机构、制造企业史料和历史出版物梳理；公开展示只用于确认时间与名称。核对日期：2027年1月1日。

@@ -29,7 +29,7 @@ jobs:
           fi
           test -r /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
       - run: pip install -r requirements.txt
-      - run: python scripts/build.py
+      - run: python scripts/build.py && python scripts/check_topics.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
