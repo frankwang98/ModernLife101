@@ -1,5 +1,7 @@
 # 一起把 ModernLife101 写好
 
+[English](CONTRIBUTING.en.md) · 简体中文
+
 你不需要是专家。一个问题、一次纠错、一个读不懂的句子，都可以成为贡献。
 
 ## 提一个问题
@@ -9,7 +11,7 @@
 ## 修改或新增内容
 
 1. 检查是否已有类似问题。先开 Issue 讨论新选题，避免重复劳动。
-2. 编辑 `content/NNN.md`；新增时在 `content/index.json` 登记唯一编号、标题、主题、摘要、阅读时长和两个继续探索编号。既有编号不重排。
+2. 编辑 `content/NNN.md` 与同编号英文 `content/en/NNN.md`；新增时在 `content/index.json` 和 `content/en/index.json` 同步登记唯一编号、对应语言标题与摘要、相同主题、时长、核实日期和继续探索编号。既有编号不重排，两版外链保持一致。
 3. 使用以下结构，正文通常 300～700 汉字；时间是估计值，不是计时成绩。
 4. 运行 `python scripts/build.py`，检查生成网页，再提交 PR。请勿手动维护 `site/data.json`。
 
@@ -54,4 +56,4 @@
 
 所有 Markdown 是内容源。README 是策展入口；Pages 是阅读与随机探索入口。先修质量，再扩数量；选题建议不代表已完成文章。
 
-构建会生成每篇独立 HTML 页面、中文分享封面与 sitemap。Linux 安装 `fonts-noto-cjk`，其他系统用 `CJK_FONT` 指向可用中文字体；`SITE_URL` 可覆盖部署根地址。生成目录无需手工提交。
+构建会生成两版独立 HTML 页面、分享封面与多语言 sitemap，并校验中英文编号、来源、关联文章同存。翻译保留原文章核实日期；只有实际复核来源才能更新它。Linux 安装 `fonts-noto-cjk`，其他系统用 `CJK_FONT` 指向可用中文字体；`SITE_URL` 可覆盖部署根地址。生成目录无需手工提交。
