@@ -2,16 +2,16 @@
   {
     "id": "china-tank-history",
     "verified": "2027-01-01",
-    "minutes": 15,
+    "minutes": 17,
     "zh": {
-      "title": "中国坦克发展史",
-      "summary": "从早期引进与缴获，到国产59式、独立研制和现代化装备的公开节点，理解背后的工业和时代变迁。",
-      "category": "历史 · 工业"
+      "title": "陆军装备史：坦克",
+      "summary": "以中国坦克工业的发展为主线，从早期引进到国产制造与公开历史节点，简要了解世界代表性坦克的工业历史。",
+      "category": "陆军 · 军事历史"
     },
     "en": {
-      "title": "A History of China's Tanks",
-      "summary": "Trace publicly documented milestones from foreign-supplied vehicles to the Type 59, domestic development and modernization, and see how industry and history shaped the story.",
-      "category": "History · Industry"
+      "title": "Army Equipment History: Tanks",
+      "summary": "Follow the history of China’s tank industry, from early acquisition to domestic production and public milestones, with a brief survey of representative historical tanks elsewhere.",
+      "category": "Army · Military History"
     },
     "milestones": [
       {
@@ -43,6 +43,13 @@
         "year": "2018–2025",
         "zh": "多样化与新的公开节点",
         "en": "Diversification and new public milestones"
+      },
+      {
+        "year": "World context",
+        "zh": "世界视角：工业与历史",
+        "en": "World context: industry and history",
+        "year_zh": "世界视角",
+        "year_en": "World context"
       }
     ],
     "cover": {
@@ -53,6 +60,125 @@
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "zh": "功臣号，军事博物馆藏，2015年摄",
       "en": "Gongchen, Military Museum collection, photographed in 2015"
+    },
+    "series": "military-history"
+  },
+  {
+    "id": "china-navy-history",
+    "series": "military-history",
+    "verified": "2027-01-01",
+    "minutes": 12,
+    "zh": {
+      "title": "海军装备史：航母与驱逐舰",
+      "category": "海军 · 军事历史",
+      "summary": "从鞍山舰、济南舰到辽宁舰、山东舰、南昌舰与福建舰，理解中国船舶工业、海军组织和海洋文化的历史，再看世界海军的代表性舰艇。"
+    },
+    "en": {
+      "title": "Navy Equipment History: Aircraft Carriers and Destroyers",
+      "category": "Navy · Military History",
+      "summary": "Follow public historical milestones from Anshan and Jinan to Liaoning, Shandong, Nanchang and Fujian, exploring maritime industry, naval institutions and global museum heritage."
+    },
+    "milestones": [
+      {
+        "year": "1949–1954",
+        "zh": "海军成立与鞍山舰",
+        "en": "The navy’s beginnings and Anshan"
+      },
+      {
+        "year": "1960–1971",
+        "zh": "济南舰与国产造船",
+        "en": "Jinan and domestic shipbuilding"
+      },
+      {
+        "year": "1990–2014",
+        "zh": "哈尔滨舰与昆明舰",
+        "en": "Harbin, Kunming and industry"
+      },
+      {
+        "year": "2012–2019",
+        "zh": "辽宁舰与山东舰",
+        "en": "Liaoning and Shandong"
+      },
+      {
+        "year": "2020–2025",
+        "zh": "南昌舰、福建舰",
+        "en": "Nanchang and Fujian"
+      },
+      {
+        "year": "World context",
+        "zh": "世界代表性舰艇",
+        "en": "Early carriers and maritime museums",
+        "year_zh": "世界视角",
+        "year_en": "World context"
+      }
+    ],
+    "cover": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/%E6%B5%B7%E5%86%9B%E5%8D%9A%E7%89%A9%E9%A6%86%E2%80%94%E2%80%94%E6%B5%8E%E5%8D%97%E8%88%B0.jpg/960px-%E6%B5%B7%E5%86%9B%E5%8D%9A%E7%89%A9%E9%A6%86%E2%80%94%E2%80%94%E6%B5%8E%E5%8D%97%E8%88%B0.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E5%86%9B%E5%8D%9A%E7%89%A9%E9%A6%86%E2%80%94%E2%80%94%E6%B5%8E%E5%8D%97%E8%88%B0.jpg",
+      "author": "Sprt98 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "zh": "青岛海军博物馆馆藏济南舰，2023年摄",
+      "en": "Jinan preserved at Qingdao’s Naval Museum, photographed in 2023"
+    }
+  },
+  {
+    "id": "fighter-aircraft-history",
+    "series": "military-history",
+    "verified": "2027-01-01",
+    "minutes": 12,
+    "zh": {
+      "title": "空军装备史：战斗机",
+      "category": "空军 · 军事历史",
+      "summary": "沿着歼-5、歼-6、歼-7、歼-8、歼-10到歼-20的公开历史节点，理解中国航空工业与航空文化的发展，再走进世界航空博物馆。"
+    },
+    "en": {
+      "title": "Air Force Equipment History: Fighter Aircraft",
+      "category": "Air Force · Military History",
+      "summary": "Follow public milestones from the J-5, J-6, J-7 and J-8 to the J-10 and J-20, exploring China’s aviation industry and culture before visiting aviation museums around the world."
+    },
+    "milestones": [
+      {
+        "year": "1949–1951",
+        "zh": "创立空军与航空工业",
+        "en": "Founding aviation institutions"
+      },
+      {
+        "year": "1956",
+        "zh": "歼-5与国产制造",
+        "en": "J-5 and domestic manufacturing"
+      },
+      {
+        "year": "1960–1969",
+        "zh": "歼-6、歼-7与歼-8",
+        "en": "J-6, J-7 and J-8"
+      },
+      {
+        "year": "1978–2006",
+        "zh": "改革开放与歼-10",
+        "en": "Reform and the J-10"
+      },
+      {
+        "year": "2016–2024",
+        "zh": "航展中的新篇章",
+        "en": "Public airshow milestones"
+      },
+      {
+        "year": "World context",
+        "zh": "世界航空博物馆",
+        "en": "Aircraft in museums",
+        "year_zh": "世界视角",
+        "year_en": "World context"
+      }
+    ],
+    "cover": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Shenyang_J-5_front-right2_2015_Military_Museum_Beijing.jpg/960px-Shenyang_J-5_front-right2_2015_Military_Museum_Beijing.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Shenyang_J-5_front-right2_2015_Military_Museum_Beijing.jpg",
+      "author": "Morio / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "zh": "中国人民革命军事博物馆所藏歼-5，2015年摄",
+      "en": "J-5 in the Military Museum of the Chinese People’s Revolution, photographed in 2015"
     }
   }
 ]

@@ -1,6 +1,6 @@
-# A History of China's Tanks
+# Army Equipment History: Tanks
 
-> Trace publicly documented milestones from foreign-supplied vehicles to the Type 59, domestic development and modernization, and see how industry and history shaped the story.
+> Follow the history of China’s tank industry, from early acquisition to domestic production and public milestones, with a brief survey of representative historical tanks elsewhere.
 
 The history of tanks is more than a list of model names. It also reflects industrial foundations, international relations, education and institutional capacity. This guide focuses on the history of the People's Liberation Army and tank manufacturing in mainland China from 1945 onward. It follows representative, publicly documented milestones rather than attempting a complete catalog.
 
@@ -92,6 +92,18 @@ This edition ends in 2025 because that year has a directly traceable public repo
 
 <details class="topic-archive"><summary>Archive · 2018 and 2025 public records</summary><div>Compare the nature of a press conference, a parade report and a later news report. <a href="#ref-11">[11]</a> <a href="#ref-12">[12]</a> <a href="#ref-13">[13]</a></div></details>
 
+## 07 · Beyond China: representative historical equipment from six countries
+
+**Britain and France: the emergence of the tank.** Britain's Mark I entered the historical record in 1916 and survives as a representative artifact of early mechanization in the First World War. The French Renault FT is another important example from around 1918. The Armored Museum in Saumur places the FT among other early French vehicles in its 1914–1918 gallery, connecting the history of automobile companies, industrial mobilization and the First World War. [17](#ref-17) [18](#ref-18)
+
+<figure class="topic-photo"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Renault_FT_17_in_the_Mus%C3%A9e_des_Blind%C3%A9s.jpg/960px-Renault_FT_17_in_the_Mus%C3%A9e_des_Blind%C3%A9s.jpg" alt="Renault FT at the Musée des Blindés in Saumur" width="960" height="864" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption>Renault FT at the Musée des Blindés, Saumur, photographed in 2018 · <a href="https://commons.wikimedia.org/wiki/File:Renault_FT_17_in_the_Mus%C3%A9e_des_Blind%C3%A9s.jpg">Shonagon / Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a></figcaption></figure>
+
+**The United States and the Soviet Union: automobile manufacturing and wartime production.** Production of the M4 Sherman began in 1942, making it a representative American industrial product of the Second World War. The National WWII Museum preserves an M4-series vehicle built by Ford in 1943. This artifact connects automobile manufacturing, the wartime economy and postwar museum conservation. The Soviet T-34 entered historical records in 1940; an early example preserved at Britain's Tank Museum offers a window into Soviet wartime industrial history. [19](#ref-19) [22](#ref-22)
+
+**Germany and Japan: rebuilding after the war.** Postwar West Germany initially acquired equipment from allies and handed over its first production Leopard 1 in 1965. Japan recorded the first delivery of its postwar Type 61 in 1961. Both histories belong to the context of postwar international relations and industrial recovery. [20](#ref-20) [21](#ref-21)
+
+Each exhibit reflects a country's industrial development and public memory. Reading them in historical context is more meaningful than constructing a ranking of models.
+
 ## What can we learn from this history?
 
 Industrial capacity does not reside in a single product. It is accumulated through people, institutions, supply systems, standards and years of experience. Rather than memorizing dozens of model numbers, understand the historical progression from acquisition to domestic production, development and renewal. Distinguish development, formal designation, entry into service and public display when reading news; their dates may differ and public reporting has limits. This same historical reading method applies to automobiles, aviation and computing.
@@ -117,5 +129,11 @@ Industrial capacity does not reside in a single product. It is accumulated throu
 14. <a id="ref-14"></a>[NDRC: First Five-Year Plan original text (PDF)](https://www.ndrc.gov.cn/fggz/fzzlgh/gjfzgh/202112/P020211214370085847910.pdf)
 15. <a id="ref-15"></a>[NDRC: Seventy years of economic construction](https://www.ndrc.gov.cn/xwdt/gdzt/cl70zn/201909/t20190930_1197743_ext.html)
 16. <a id="ref-16"></a>[NDRC: Historical retrospective of five-year plans](https://www.ndrc.gov.cn/wsdwhfz/202409/t20240927_1393396.html)
+17. <a id="ref-17"></a>[The Tank Museum: Mark I collection](https://tankmuseum.org/tank-nuts/tank-collection/mark-i)
+18. <a id="ref-18"></a>[Musée des Blindés: 1914–1918 gallery](https://museedesblindes.fr/1914-1918-la-naissance-du-char/)
+19. <a id="ref-19"></a>[National WWII Museum: M4 Sherman tank](https://www.nationalww2museum.org/visit/museum-campus/us-freedom-pavilion/vehicles-war/m4-sherman-tank)
+20. <a id="ref-20"></a>[Bundeswehr Center for Military History: first Leopard delivery](https://zms.bundeswehr.de/de/mediathek/erster-leopard-panzer-der-bundeswehr-5793092)
+21. <a id="ref-21"></a>[Japan Ministry of Defense: defense chronology](https://www.clearing.mod.go.jp/hakusho_data/2011/2011/html/ns500000.html)
+22. <a id="ref-22"></a>[The Tank Museum: Soviet T-34/76 collection](https://tankmuseum.org/tank-nuts/tank-collection/t-34-76?tpage=1)
 
 Public sources establish historical names and dates, not undisclosed details. Source check date: January 1, 2027.

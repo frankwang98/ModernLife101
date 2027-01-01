@@ -50,3 +50,5 @@ The build validates both language editions and generates separate HTML pages, sh
 ## Deep dives
 
 Deep dives are separate from the 40-question catalog. Add an entry to `content/topics/index.json` (paired title, summary and category, reading time, verified date, optional cover with source/credit/license and ordered milestones) and matching Markdown in `content/topics/` and `content/en/topics/`. Use H2 headings for chapters, put milestones in chapter order, and use stable numbered references; a figure with `class="topic-photo"` appears automatically in the visual archive. Attribute every photo and differentiate event dates from later retrospective publication dates. Prefer original sources and focused explanatory chapters. Keep the short-read UI unchanged.
+
+Use the same optional `series` ID for related issues; cross-links are generated automatically. Optional `year_zh` and `year_en` localize timeline labels. When extending a topic, update both editions, ordered milestones and citation numbers together.
