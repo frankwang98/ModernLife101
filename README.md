@@ -20,7 +20,7 @@ Understand one question in two or three minutes, try one small thing, and follow
 
 ### Deep dives
 
-Explore one subject in depth through a timeline, illustrated history and traceable sources: [A Brief History of China's Tanks](https://frankwang98.asia/ModernLife101/en/topics/china-tank-history.html). Deep dives are separate from the short-read count.
+Explore one subject in depth through a magazine-style reading experience, illustrated chapters, a navigable timeline and traceable sources: [A History of China's Tanks](https://frankwang98.asia/ModernLife101/en/topics/china-tank-history.html). Deep dives are separate from the short-read count.
 
 ### Explore
 

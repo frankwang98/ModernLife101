@@ -46,3 +46,7 @@ Suggest a safe, specific action that readers can verify.
 - New third-party assets require permission and attribution. Content and code use the repository's MIT license.
 
 The build validates both language editions and generates separate HTML pages, share images and a sitemap with language alternates. Install `fonts-noto-cjk` on Linux or set `CJK_FONT`; `SITE_URL` can override the HTTPS site root.
+
+## Deep dives
+
+Deep dives are separate from the 40-question catalog. Add an entry to `content/topics/index.json` (paired title, summary and category, reading time, verified date, optional cover with source/credit/license and ordered milestones) and matching Markdown in `content/topics/` and `content/en/topics/`. Use H2 headings for chapters, put milestones in chapter order, and use stable numbered references; a figure with `class="topic-photo"` appears automatically in the visual archive. Attribute every photo and differentiate event dates from later retrospective publication dates. Prefer original sources and focused explanatory chapters. Keep the short-read UI unchanged.
