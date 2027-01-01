@@ -1,0 +1,51 @@
+[
+  {
+    "icon": "✈️",
+    "title": "Where are aircraft heading?",
+    "name": "Flightradar24",
+    "url": "https://www.flightradar24.com/",
+    "note": "Flight locations and tracks; coverage, latency and some features vary by data source and plan."
+  },
+  {
+    "icon": "🚢",
+    "title": "How do merchant ships connect continents?",
+    "name": "MarineTraffic",
+    "url": "https://www.marinetraffic.com/",
+    "note": "AIS vessel map; some data requires sign-in or payment. Check the time of the last location update."
+  },
+  {
+    "icon": "🛰️",
+    "title": "What is overhead tonight?",
+    "name": "Heavens-Above",
+    "url": "https://www.heavens-above.com/",
+    "note": "Orbital predictions and visible passes; set your location first. These are not live observations."
+  },
+  {
+    "icon": "🌋",
+    "title": "Where has the ground just moved?",
+    "name": "USGS",
+    "url": "https://earthquake.usgs.gov/earthquakes/map/",
+    "note": "Near-real-time earthquake information; magnitudes may be revised and display depends on filter thresholds."
+  },
+  {
+    "icon": "🌩️",
+    "title": "Where is lightning flashing?",
+    "name": "LightningMaps",
+    "url": "https://www.lightningmaps.org/",
+    "note": "Community lightning observations; coverage is incomplete and this does not replace official alerts."
+  },
+  {
+    "icon": "🌊",
+    "title": "How do winds and ocean currents flow?",
+    "name": "earth.nullschool",
+    "url": "https://earth.nullschool.net/",
+    "note": "Visualises model and observational data. Check the time of the selected layer; not a global live feed."
+  },
+  {
+    "icon": "🌐",
+    "title": "What are the physical paths of intercontinental Internet connections?",
+    "name": "Submarine Cable Map",
+    "url": "https://www.submarinecablemap.com/",
+    "note": "A map of submarine cable routes, not live message flows."
+  }
+]
