@@ -101,7 +101,7 @@
 
 ## 专题探索
 
-与短读独立的长篇专题：[中国坦克发展史](https://frankwang98.asia/ModernLife101/topics/china-tank-history.html)，包含公开史料时间轴、博物馆照片和延伸阅读。专题不计入40篇短读。
+与短读独立的长篇专题：[中国坦克发展史](https://frankwang98.asia/ModernLife101/topics/china-tank-history.html)，采用数字杂志式阅读模板，包含可跳转时间轴、影像档案、章节目录、史料与延伸阅读。专题不计入40篇短读。
 
 ## 世界现在正在发生什么
 

@@ -2,14 +2,14 @@
   {
     "id": "china-tank-history",
     "verified": "2027-01-01",
-    "minutes": 6,
+    "minutes": 15,
     "zh": {
       "title": "中国坦克发展史",
       "summary": "从早期引进与缴获，到国产59式、独立研制和现代化装备的公开节点，理解背后的工业和时代变迁。",
       "category": "历史 · 工业"
     },
     "en": {
-      "title": "A Brief History of China's Tanks",
+      "title": "A History of China's Tanks",
       "summary": "Trace publicly documented milestones from foreign-supplied vehicles to the Type 59, domestic development and modernization, and see how industry and history shaped the story.",
       "category": "History · Industry"
     },
@@ -44,6 +44,15 @@
         "zh": "多样化与新的公开节点",
         "en": "Diversification and new public milestones"
       }
-    ]
+    ],
+    "cover": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Gongchen_tank_%28captured_type_97_Shinhoto_Chi-Ha%29_front-left_2015_Military_Museum_Beijing.jpg/960px-Gongchen_tank_%28captured_type_97_Shinhoto_Chi-Ha%29_front-left_2015_Military_Museum_Beijing.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gongchen_tank_(captured_type_97_Shinhoto_Chi-Ha)_front-left_2015_Military_Museum_Beijing.jpg",
+      "author": "Morio / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "zh": "功臣号，军事博物馆藏，2015年摄",
+      "en": "Gongchen, Military Museum collection, photographed in 2015"
+    }
   }
 ]

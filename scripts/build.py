@@ -150,27 +150,55 @@ def read_topics():
     return topics
 
 def render_topic(topic,lang,directory):
+    """Render a standalone editorial issue without changing the short-read template."""
     L=LOCALES[lang];is_en=lang=='en';tid=topic['id']
     loc=topic['en' if is_en else 'zh']
     folder=L['folder'];asset='../../' if is_en else '../'
     path=f'topics/{tid}.html';image=canonical(lang,f'covers/topic-{tid}.png')
     switch=('../../' if is_en else '../en/')+path
     text=(CONTENT/folder/'topics'/f'{tid}.md').read_text(encoding='utf-8')
-    body=markdown.markdown(text,extensions=['extra'])
+    raw=markdown.markdown(text,extensions=['extra'])
+    raw=re.sub(r'^<h1>.*?</h1>\s*(?:<blockquote>.*?</blockquote>\s*)?', '',raw,count=1,flags=re.S)
+    parts=re.split(r'<h2>(.*?)</h2>',raw,flags=re.S)
+    assert len(parts)>=3, 'topic needs chapters'
+    intro=parts[0]
+    chapters=list(zip(parts[1::2],parts[2::2]))
+    assert len(topic.get('milestones',[]))<=len(chapters)
+    sections=[]; links=[]
+    for i,(title,chapter) in enumerate(chapters,1):
+        anchor=f'chapter-{i}'
+        plain=re.sub(r'<[^>]+>','',title)
+        short=topic.get('milestones',[])
+        short=short[i-1]['en' if is_en else 'zh'] if i<=len(short) else plain
+        links.append(f'<a href="#{anchor}"><span>{i:02d}</span>{h(short)}</a>')
+        sections.append(f'<section class="editorial-chapter" id="{anchor}"><h2>{title}</h2>{chapter}</section>')
     minutes=f"{topic['minutes']} min" if is_en else f"约 {topic['minutes']} 分钟"
     cover(directory/'covers',f'topic-{tid}',loc['title'],f"{loc['category']} / {minutes}",lang)
-    heading='At a glance' if is_en else '时间轴速览'
-    timeline=''.join(f'<li><time>{h(m["year"] if is_en or m["year"]!="1980s" else "1980年代")}</time><span>{h(m["en" if is_en else "zh"])}</span></li>' for m in topic.get('milestones',[]))
-    overview=f'<aside class="topic-overview" aria-label="{heading}"><h2>{heading}</h2><ol class="topic-timeline">{timeline}</ol></aside>' if timeline else ''
-    # Keep the H1 and intro prominent, then offer a quick overview before the first chapter.
-    if overview:
-        body,n=re.subn(r'(?=<h2>)',lambda _: overview,body,count=1)
-        assert n==1,'topic needs a chapter'
     label='Deep Dives' if is_en else '专题探索'
-    back='← Back to deep dives' if is_en else '← 回到专题探索'
+    back='← All deep dives' if is_en else '← 全部专题'
+    toc_title='In this issue' if is_en else '本期目录'
+    heading='Explore the timeline' if is_en else '沿着时间探索'
+    tip='Select an era to jump to its chapter.' if is_en else '点击任一时代，进入对应章节。'
+    timeline=''.join(f'<li><a href="#chapter-{i}"><time>{h(m["year"] if is_en or m["year"]!="1980s" else "1980年代")}</time><span>{h(m["en" if is_en else "zh"])}</span><b aria-hidden="true">↘</b></a></li>' for i,m in enumerate(topic.get('milestones',[]),1))
+    timeline=f'<section class="editorial-timeline"><div class="editorial-label">{"CHRONOLOGY" if is_en else "CHRONOLOGY · 历史长卷"}</div><h2>{heading}</h2><p>{tip}</p><ol>{timeline}</ol></section>' if timeline else ''
+    c=topic.get('cover');hero_photo=''
+    if c:
+        hero_photo=f'<figure class="editorial-cover"><img src="{h(c["src"],quote=True)}" alt="{h(c["en" if is_en else "zh"],quote=True)}" width="960" height="640" fetchpriority="high" referrerpolicy="no-referrer"><figcaption>{h(c["en" if is_en else "zh"])} · <a href="{h(c["source"],quote=True)}">{h(c["author"])}</a> · <a href="{h(c["license_url"],quote=True)}">{h(c["license"])}</a></figcaption></figure>'
+    gallery=[]
+    for i,m in enumerate(re.finditer(r'<figure\b[^>]*class="topic-photo"[^>]*>\s*<img\b[^>]*src="([^"]+)"[^>]*alt="([^"]+)"',raw),1):
+        gallery.append(f'<a href="#photo-{i}" class="gallery-tile"><img src="{h(m[1],quote=True)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>{h(m[2])}</span></a>')
+    gallery_html=f'<section class="editorial-gallery"><div class="editorial-label">{"VISUAL ARCHIVE" if is_en else "VISUAL ARCHIVE · 影像档案"}</div><h2>{"Museum objects and industrial heritage" if is_en else "馆藏文物与工业遗产"}</h2><div class="gallery-grid">{"".join(gallery)}</div></section>' if gallery else ''
+    # Stable sequential gallery IDs are independent of translated captions.
+    body=''.join(sections)
+    photo_i=0
+    def photo_id(match):
+        nonlocal photo_i
+        photo_i+=1
+        return f'<figure class="topic-photo" id="photo-{photo_i}">'
+    body=re.sub(r'<figure class="topic-photo"(?: id="[^"]+")?>',photo_id,body)
     source=f'{GITHUB}/blob/main/content/'+(folder+'/' if folder else '')+f'topics/{tid}.md'
     schema=json.dumps({'@context':'https://schema.org','@type':'Article','headline':loc['title'],'description':loc['summary'],'image':image,'dateModified':topic['verified'],'author':{'@type':'Organization','name':'ModernLife101'},'mainEntityOfPage':canonical(lang,path),'inLanguage':lang},ensure_ascii=False).replace('<','\\u003c')
-    page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(loc['title'])} · ModernLife101</title>{meta(loc['title'],loc['summary'],lang,path,image)}<link rel="icon" href="{asset}logo.svg" type="image/svg+xml"><link rel="stylesheet" href="{asset}style.css?v=4"><script type="application/ld+json">{schema}</script><script src="{asset}article.js?v=3" defer></script></head><body><a class="skip" href="#article-content">{L['skip']}</a><header><a class="brand" href="../"><img src="{asset}logo.svg" width="36" height="36" alt="">ModernLife<span>101</span></a><nav aria-label="{L['nav']}"><a href="../#learn">{L['learn']}</a><a href="../#topics">{label}</a><a href="../#explore">{L['explore']}</a><a class="lang-switch" href="{switch}" lang="{L['other']}" hreflang="{L['other']}">{L['label']}</a></nav></header><main><article class="deep-dive" id="reader" data-id="topic-{tid}"><a class="back" href="../#topics">{back}</a><p class="eyebrow">{h(label)} / {h(loc['category'])} / {minutes}</p><div id="article-content">{body}</div><div class="reader-end"><button id="mark" hidden>{L['mark']}</button><button id="share" hidden>{L['share']}</button><a href="{source}" target="_blank" rel="noopener">{L['source']}</a><a href="../#topics">{back}</a></div><p id="share-status" role="status"></p><p class="fine">{L['note']}</p></article></main><footer><a class="brand" href="../">ModernLife101</a><p>{L['footer']}</p><a href="{GITHUB}/blob/main/{L['contrib_file']}">{L['contribute']}</a></footer></body></html>'''
+    page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(loc['title'])} · ModernLife101</title>{meta(loc['title'],loc['summary'],lang,path,image)}<link rel="icon" href="{asset}logo.svg" type="image/svg+xml"><link rel="stylesheet" href="{asset}style.css?v=4"><link rel="stylesheet" href="{asset}topic.css?v=1"><script type="application/ld+json">{schema}</script><script src="{asset}article.js?v=3" defer></script><script src="{asset}topic.js?v=1" defer></script></head><body class="topic-reader"><a class="skip" href="#article-content">{L['skip']}</a><header class="editorial-header"><a class="brand" href="../"><img src="{asset}logo.svg" width="36" height="36" alt="">ModernLife<span>101</span></a><nav aria-label="{L['nav']}"><a href="../#learn">{L['learn']}</a><a href="../#topics">{label}</a><a class="lang-switch" href="{switch}" lang="{L['other']}" hreflang="{L['other']}">{L['label']}</a><button type="button" class="editorial-theme" id="topic-theme" hidden>{"Theme" if is_en else "主题"}</button></nav></header><div class="reading-meter" role="progressbar" aria-label="{"Reading progress" if is_en else "阅读进度"}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><main class="editorial" id="reader" data-id="topic-{tid}"><a class="back" href="../#topics">{back}</a><div class="editorial-hero"><div class="editorial-title"><p class="editorial-label">MODERNLIFE101 / {h(label)}</p><p class="editorial-category">{h(loc['category'])}</p><h1>{h(loc['title'])}</h1><p class="editorial-deck">{h(loc['summary'])}</p><div class="edition-meta"><span>{minutes}</span><span>{"Updated" if is_en else "更新"} {h(topic['verified'])}</span><span>{len(chapters)} {"sections" if is_en else "个章节"}</span></div><a href="#article-content" class="editorial-start">{"Start reading" if is_en else "开始阅读"} ↓</a></div>{hero_photo}</div><div class="editorial-grid"><aside class="editorial-sidebar"><details open id="topic-toc"><summary>{toc_title}</summary><nav aria-label="{toc_title}">{"".join(links)}</nav><div class="sidebar-foot"><span id="topic-percent">0%</span><a href="#reader">↑ {"Top" if is_en else "回到顶部"}</a></div></details></aside><article id="article-content" class="editorial-story"><div class="editorial-intro">{intro}</div>{timeline}{gallery_html}{body}<div class="reader-end"><button id="mark" hidden>{L['mark']}</button><button id="share" hidden>{L['share']}</button><a href="{source}" target="_blank" rel="noopener">{L['source']}</a><a href="../#topics">{back}</a></div><p id="share-status" role="status"></p><p class="fine">{L['note']}</p></article></div></main><footer><a class="brand" href="../">ModernLife101</a><p>{L['footer']}</p><a href="{GITHUB}/blob/main/{L['contrib_file']}">{L['contribute']}</a></footer></body></html>'''
     (directory/path).write_text(page,encoding='utf-8')
     return path
 
@@ -194,7 +222,10 @@ def render_home(items,worlds,explore,topics,lang,directory):
         title=h(loc['title']);summary=h(loc['summary']);category=h(loc['category'])
         minutes=f"{topic['minutes']} min" if is_en else f"约 {topic['minutes']} 分钟"
         cta='Read deep dive' if is_en else '开始探索'
-        topic_cards.append(f'<a class="topic-card" href="topics/{topic["id"]}.html"><span class="topic-kicker">{category} · {minutes}</span><h3>{title}</h3><p>{summary}</p><span class="topic-cta">{cta} ↗</span></a>')
+        photo=topic.get('cover')
+        thumb=f'<img class="topic-thumbnail" src="{h(photo["src"],quote=True)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if photo else ''
+        variant=' topic-illustrated' if thumb else ''
+        topic_cards.append(f'<a class="topic-card{variant}" href="topics/{topic["id"]}.html"><span class="topic-kicker">{category} · {minutes}</span><h3>{title}</h3><p>{summary}</p>{thumb}<span class="topic-cta">{cta} ↗</span></a>')
     home=replace_contents(home,'topic-cards',''.join(topic_cards))
     world=title_map(worlds)
     cards=[]
