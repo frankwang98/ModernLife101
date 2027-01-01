@@ -1,0 +1,49 @@
+[
+  {
+    "id": "china-tank-history",
+    "verified": "2027-01-01",
+    "minutes": 6,
+    "zh": {
+      "title": "中国坦克发展史",
+      "summary": "从早期引进与缴获，到国产59式、独立研制和现代化装备的公开节点，理解背后的工业和时代变迁。",
+      "category": "历史 · 工业"
+    },
+    "en": {
+      "title": "A Brief History of China's Tanks",
+      "summary": "Trace publicly documented milestones from foreign-supplied vehicles to the Type 59, domestic development and modernization, and see how industry and history shaped the story.",
+      "category": "History · Industry"
+    },
+    "milestones": [
+      {
+        "year": "1945–1946",
+        "zh": "先有装备，后有工业",
+        "en": "Equipment before industry"
+      },
+      {
+        "year": "1956–1959",
+        "zh": "国产制造的起点：59式",
+        "en": "Type 59: the start of domestic production"
+      },
+      {
+        "year": "1960–1974",
+        "zh": "从外部依赖到自主研制",
+        "en": "From outside dependence to domestic development"
+      },
+      {
+        "year": "1980s",
+        "zh": "系列发展并行",
+        "en": "The 1980s: parallel development"
+      },
+      {
+        "year": "1999–2015",
+        "zh": "96式与99式时代",
+        "en": "The Type 96 and Type 99 era"
+      },
+      {
+        "year": "2018–2025",
+        "zh": "多样化与新的公开节点",
+        "en": "Diversification and new public milestones"
+      }
+    ]
+  }
+]

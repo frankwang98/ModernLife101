@@ -5,3 +5,8 @@ site/articles/
 site/covers/
 site/sitemap.xml
 site/robots.txt
+site/topics/
+site/en/topics/
+site/en/articles/
+site/en/covers/
+site/en/data.json

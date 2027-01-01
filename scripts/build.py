@@ -123,7 +123,7 @@ def render_article(item,world,lang,directory,content_dir):
     asset='../../' if is_en else '../'
     lang_link=('../../' if is_en else '../en/')+item['url']
     update=('Updated ' if is_en else '更新 ')+item['verified']
-    page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(item['title'])} · ModernLife101</title>{meta(item['title'],item['summary'],lang,item['url'],image)}<link rel="icon" href="{asset}logo.svg" type="image/svg+xml"><link rel="stylesheet" href="{asset}style.css"><script type="application/ld+json">{schema}</script><script src="{asset}article.js?v=3" defer></script></head><body><a class="skip" href="#article-content">{L['skip']}</a><header><a class="brand" href="../"><img src="{asset}logo.svg" width="36" height="36" alt="">ModernLife<span>101</span></a><nav aria-label="{L['nav']}"><a href="../#learn">{L['learn']}</a><a href="../#explore">{L['explore']}</a><a href="{GITHUB}">GitHub ↗</a><a class="lang-switch" href="{lang_link}" lang="{L['other']}" hreflang="{L['other']}">{L['label']}</a></nav></header><main><article id="reader" data-id="{article_id}"><a class="back" href="../#learn">{L['back']}</a><p class="eyebrow">{h(world['label'])} / {minutes} / {update}</p><div id="article-content">{item['html']}</div><div class="reader-end"><button id="mark" hidden>{L['mark']}</button><button id="share" hidden>{L['share']}</button><a href="{item['source']}" target="_blank" rel="noopener">{L['source']}</a><a href="../#random">{L['random']}</a></div><p id="share-status" role="status"></p><p class="fine">{L['note']}</p></article></main><footer><a class="brand" href="../">ModernLife101</a><p>{L['footer']}</p><a href="{GITHUB}/blob/main/{L['contrib_file']}">{L['contribute']}</a></footer></body></html>'''
+    page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(item['title'])} · ModernLife101</title>{meta(item['title'],item['summary'],lang,item['url'],image)}<link rel="icon" href="{asset}logo.svg" type="image/svg+xml"><link rel="stylesheet" href="{asset}style.css"><script type="application/ld+json">{schema}</script><script src="{asset}article.js?v=3" defer></script></head><body><a class="skip" href="#article-content">{L['skip']}</a><header><a class="brand" href="../"><img src="{asset}logo.svg" width="36" height="36" alt="">ModernLife<span>101</span></a><nav aria-label="{L['nav']}"><a href="../#learn">{L['learn']}</a><a href="../#topics">{'Deep Dives' if is_en else '专题探索'}</a><a href="../#explore">{L['explore']}</a><a href="{GITHUB}">GitHub ↗</a><a class="lang-switch" href="{lang_link}" lang="{L['other']}" hreflang="{L['other']}">{L['label']}</a></nav></header><main><article id="reader" data-id="{article_id}"><a class="back" href="../#learn">{L['back']}</a><p class="eyebrow">{h(world['label'])} / {minutes} / {update}</p><div id="article-content">{item['html']}</div><div class="reader-end"><button id="mark" hidden>{L['mark']}</button><button id="share" hidden>{L['share']}</button><a href="{item['source']}" target="_blank" rel="noopener">{L['source']}</a><a href="../#random">{L['random']}</a></div><p id="share-status" role="status"></p><p class="fine">{L['note']}</p></article></main><footer><a class="brand" href="../">ModernLife101</a><p>{L['footer']}</p><a href="{GITHUB}/blob/main/{L['contrib_file']}">{L['contribute']}</a></footer></body></html>'''
     (directory/item['url']).write_text(page,encoding='utf-8')
 
 def replace_contents(html,tag_id,contents):
@@ -133,7 +133,48 @@ def replace_contents(html,tag_id,contents):
     assert n==1, 'missing home element '+tag_id
     return html
 
-def render_home(items,worlds,explore,lang,directory):
+def read_topics():
+    topics=read_json(CONTENT/'topics/index.json')
+    assert len({t['id'] for t in topics})==len(topics),'duplicate topic ID'
+    for t in topics:
+        tid=t['id']
+        assert re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',tid),'invalid topic ID'
+        for lang in LOCALES:
+            folder=LOCALES[lang]['folder']
+            loc=t['en' if lang=='en' else 'zh']
+            text=(CONTENT/folder/'topics'/f'{tid}.md').read_text(encoding='utf-8')
+            assert text.startswith(f"# {loc['title']}\n"), 'topic title mismatch '+tid
+            assert loc['summary'] and loc['category'] and t['minutes']>0
+    for folder in ('','en'):
+        assert {p.stem for p in (CONTENT/folder/'topics').glob('*.md')}=={t['id'] for t in topics},'topic/index mismatch'
+    return topics
+
+def render_topic(topic,lang,directory):
+    L=LOCALES[lang];is_en=lang=='en';tid=topic['id']
+    loc=topic['en' if is_en else 'zh']
+    folder=L['folder'];asset='../../' if is_en else '../'
+    path=f'topics/{tid}.html';image=canonical(lang,f'covers/topic-{tid}.png')
+    switch=('../../' if is_en else '../en/')+path
+    text=(CONTENT/folder/'topics'/f'{tid}.md').read_text(encoding='utf-8')
+    body=markdown.markdown(text,extensions=['extra'])
+    minutes=f"{topic['minutes']} min" if is_en else f"约 {topic['minutes']} 分钟"
+    cover(directory/'covers',f'topic-{tid}',loc['title'],f"{loc['category']} / {minutes}",lang)
+    heading='At a glance' if is_en else '时间轴速览'
+    timeline=''.join(f'<li><time>{h(m["year"] if is_en or m["year"]!="1980s" else "1980年代")}</time><span>{h(m["en" if is_en else "zh"])}</span></li>' for m in topic.get('milestones',[]))
+    overview=f'<aside class="topic-overview" aria-label="{heading}"><h2>{heading}</h2><ol class="topic-timeline">{timeline}</ol></aside>' if timeline else ''
+    # Keep the H1 and intro prominent, then offer a quick overview before the first chapter.
+    if overview:
+        body,n=re.subn(r'(?=<h2>)',lambda _: overview,body,count=1)
+        assert n==1,'topic needs a chapter'
+    label='Deep Dives' if is_en else '专题探索'
+    back='← Back to deep dives' if is_en else '← 回到专题探索'
+    source=f'{GITHUB}/blob/main/content/'+(folder+'/' if folder else '')+f'topics/{tid}.md'
+    schema=json.dumps({'@context':'https://schema.org','@type':'Article','headline':loc['title'],'description':loc['summary'],'image':image,'dateModified':topic['verified'],'author':{'@type':'Organization','name':'ModernLife101'},'mainEntityOfPage':canonical(lang,path),'inLanguage':lang},ensure_ascii=False).replace('<','\\u003c')
+    page=f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h(loc['title'])} · ModernLife101</title>{meta(loc['title'],loc['summary'],lang,path,image)}<link rel="icon" href="{asset}logo.svg" type="image/svg+xml"><link rel="stylesheet" href="{asset}style.css?v=4"><script type="application/ld+json">{schema}</script><script src="{asset}article.js?v=3" defer></script></head><body><a class="skip" href="#article-content">{L['skip']}</a><header><a class="brand" href="../"><img src="{asset}logo.svg" width="36" height="36" alt="">ModernLife<span>101</span></a><nav aria-label="{L['nav']}"><a href="../#learn">{L['learn']}</a><a href="../#topics">{label}</a><a href="../#explore">{L['explore']}</a><a class="lang-switch" href="{switch}" lang="{L['other']}" hreflang="{L['other']}">{L['label']}</a></nav></header><main><article class="deep-dive" id="reader" data-id="topic-{tid}"><a class="back" href="../#topics">{back}</a><p class="eyebrow">{h(label)} / {h(loc['category'])} / {minutes}</p><div id="article-content">{body}</div><div class="reader-end"><button id="mark" hidden>{L['mark']}</button><button id="share" hidden>{L['share']}</button><a href="{source}" target="_blank" rel="noopener">{L['source']}</a><a href="../#topics">{back}</a></div><p id="share-status" role="status"></p><p class="fine">{L['note']}</p></article></main><footer><a class="brand" href="../">ModernLife101</a><p>{L['footer']}</p><a href="{GITHUB}/blob/main/{L['contrib_file']}">{L['contribute']}</a></footer></body></html>'''
+    (directory/path).write_text(page,encoding='utf-8')
+    return path
+
+def render_home(items,worlds,explore,topics,lang,directory):
     L=LOCALES[lang]; is_en=lang=='en'; p=directory/'index.html'; home=p.read_text(encoding='utf-8')
     home=re.sub(r'<!-- SHARE META -->[\s\S]*?<!-- /SHARE META -->','',home)
     home=re.sub(r'<meta name="description"[^>]*>','',home)
@@ -147,6 +188,14 @@ def render_home(items,worlds,explore,lang,directory):
         x=by_id[article_id]
         featured.append(f'<a class="feature" href="{x["url"]}"><small>{article_id} / {L["featured"]}</small><h3>{h(x["title"])}</h3><p>{h(x["summary"])}</p></a>')
     home=replace_contents(home,'featured',''.join(featured))
+    topic_cards=[]
+    for topic in topics:
+        loc=topic['en' if is_en else 'zh']
+        title=h(loc['title']);summary=h(loc['summary']);category=h(loc['category'])
+        minutes=f"{topic['minutes']} min" if is_en else f"约 {topic['minutes']} 分钟"
+        cta='Read deep dive' if is_en else '开始探索'
+        topic_cards.append(f'<a class="topic-card" href="topics/{topic["id"]}.html"><span class="topic-kicker">{category} · {minutes}</span><h3>{title}</h3><p>{summary}</p><span class="topic-cta">{cta} ↗</span></a>')
+    home=replace_contents(home,'topic-cards',''.join(topic_cards))
     world=title_map(worlds)
     cards=[]
     for x in items:
@@ -163,6 +212,7 @@ def render_home(items,worlds,explore,lang,directory):
 
 def build():
     catalogs=check_catalogs()
+    topics=read_topics()
     entries=[]
     for lang,items in catalogs.items():
         folder=LOCALES[lang]['folder']
@@ -176,8 +226,11 @@ def build():
             assert item['world'] in by_world,'unknown world'
             assert all(x in ids for x in item['related']), 'unknown related article'
             render_article(item,by_world[item['world']],lang,directory,content_dir)
-        render_home(items,worlds,explore,lang,directory)
-        entries.append((lang,'',max(x['verified'] for x in items)))
+        (directory/'topics').mkdir(parents=True,exist_ok=True)
+        topic_entries=[(lang,render_topic(t,lang,directory),t['verified']) for t in topics]
+        render_home(items,worlds,explore,topics,lang,directory)
+        entries.extend(topic_entries)
+        entries.append((lang,'',max(x['verified'] for x in items+topics)))
         entries.extend((lang,x['url'],x['verified']) for x in items)
     urls=[]
     for lang,path,date in entries:

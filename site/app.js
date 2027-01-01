@@ -62,7 +62,7 @@ window.addEventListener('pageshow',refreshRead);
 window.addEventListener('storage',e=>{if(e.key==='modernlife-read')refreshRead();});
 window.addEventListener('hashchange',route);
 document.querySelector('[data-language-switch]')?.addEventListener('click',e=>{
- const hash=location.hash;if(['#learn','#explore','#home'].includes(hash)){e.currentTarget.href=e.currentTarget.href.split('#')[0]+hash;}
+ const hash=location.hash;if(['#learn','#topics','#explore','#home'].includes(hash)){e.currentTarget.href=e.currentTarget.href.split('#')[0]+hash;}
 });
 let statChecks=0;
 const statsTimer=setInterval(()=>{const total=$('busuanzi_site_pv'),today=$('busuanzi_today_pv');statChecks+=1;if(total&&today&&/\d/.test(total.textContent)&&/\d/.test(today.textContent)){$('visitor-stats')?.classList.add('ready');clearInterval(statsTimer);}else if(statChecks>=20){clearInterval(statsTimer);}},500);
