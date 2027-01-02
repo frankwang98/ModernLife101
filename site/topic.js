@@ -24,15 +24,5 @@
  }
  function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(paint);}}
  addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);addEventListener('load',queue);queue();
- const theme=document.getElementById('topic-theme');
- let selected='system';
- try{selected=localStorage.getItem('modernlife-topic-theme')||'system';}catch{}
- if(!['system','light','dark'].includes(selected))selected='system';
- function renderTheme(){
-   if(selected==='system')delete document.body.dataset.theme;else document.body.dataset.theme=selected;
-   theme.textContent=en?({system:'◐ System',light:'☀ Light',dark:'☾ Dark'})[selected]:({system:'◐ 系统',light:'☀ 浅色',dark:'☾ 深色'})[selected];
- }
- theme.hidden=false;renderTheme();
- theme.addEventListener('click',()=>{selected=({system:'light',light:'dark',dark:'system'})[selected];try{localStorage.setItem('modernlife-topic-theme',selected);}catch{}renderTheme();});
  document.querySelector('.editorial-header .lang-switch')?.addEventListener('click',e=>{const hash=location.hash;if(/^#(?:chapter-|photo-|ref-)\d+$/.test(hash))e.currentTarget.href=e.currentTarget.href.split('#')[0]+hash;});
 })();
